@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuqian Chen — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Morandi palette — warm putty paper + muted accents */
+    --paper:#f3efe7;        /* oat paper */
+    --paper-2:#eae4d8;      /* deeper oat */
+    --paper-3:#e3dccd;      /* card tone */
+    --ink:#2e2a26;          /* warm near-black */
+    --ink-soft:#6b6358;     /* muted brown-grey */
+    --ink-faint:#9a9286;
+    --rose:#c9a9a0;         /* dusty rose */
+    --sage:#a3ad9b;         /* muted sage */
+    --haze:#9badb5;         /* hazy blue-grey */
+    --clay:#bb8b6f;         /* terracotta clay */
+    --aqua:#78c7d2;         /* your accent */
+    --aqua-deep:#3f8d97;
+    --line:rgba(46,42,38,0.14);
+    --line-soft:rgba(46,42,38,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.62;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  ::selection{background:var(--aqua);color:var(--ink)}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);background:linear-gradient(to bottom,rgba(243,239,231,0.92),rgba(243,239,231,0));backdrop-filter:blur(2px)}
+  nav .logo{font-family:'Fraunces',serif;font-weight:500;font-size:21px;color:var(--ink);letter-spacing:-0.01em}
+  nav .links{display:flex;gap:clamp(14px,2.2vw,32px)}
+  nav .links a{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;transition:color .25s}
+  nav .links a:hover{color:var(--ink)}
+  @media(max-width:680px){nav .links a.hide{display:none}}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px clamp(20px,6vw,90px) 60px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;top:-10%;right:-5%;width:48vw;height:48vw;max-width:680px;max-height:680px;background:radial-gradient(circle,rgba(120,199,210,0.16),transparent 62%);pointer-events:none}
+  .hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.18em;text-transform:uppercase;color:var(--aqua-deep);margin-bottom:34px;opacity:0;transform:translateY(20px);animation:rise .9s .2s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(40px,7.6vw,108px);line-height:1.0;letter-spacing:-0.02em;max-width:15ch}
+  .hero h1 .l{display:block;opacity:0;transform:translateY(40px);animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero h1 em{font-style:italic;color:var(--clay)}
+  .hero-sub{margin-top:38px;max-width:48ch;font-size:clamp(15px,1.5vw,18px);color:var(--ink-soft);opacity:0;transform:translateY(20px);animation:rise .9s 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-meta{position:absolute;bottom:38px;left:clamp(20px,6vw,90px);right:clamp(20px,6vw,90px);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.05em;color:var(--ink-faint);text-transform:uppercase;opacity:0;animation:fade 1s 1.6s forwards}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+  @keyframes fade{to{opacity:1}}
+
+  section{padding:clamp(72px,11vw,150px) clamp(20px,6vw,90px)}
+
+  /* editorial header device: section number + kicker */
+  .kicker{display:flex;align-items:baseline;gap:18px;margin-bottom:clamp(28px,4vw,52px)}
+  .kicker .no{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(28px,4vw,52px);color:var(--clay);line-height:1}
+  .kicker .lbl{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:6px}
+  .section-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(30px,4.6vw,58px);line-height:1.06;letter-spacing:-0.02em;max-width:18ch}
+  .section-intro{color:var(--ink-soft);max-width:52ch;font-size:16.5px;margin-top:18px}
+
+  /* ABOUT */
+  .about{background:var(--paper-2)}
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(36px,6vw,88px);align-items:start}
+  @media(max-width:840px){.about-grid{grid-template-columns:1fr;gap:36px}}
+  .about-lead{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(23px,2.9vw,36px);line-height:1.26;letter-spacing:-0.015em}
+  .about-lead em{font-style:italic;color:var(--clay)}
+  .about-body p{color:var(--ink-soft);margin-bottom:16px;font-size:16px}
+  .facts{margin-top:28px;border-top:1px solid var(--line)}
+  .fact{display:flex;gap:18px;padding:15px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+  .fact .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;color:var(--aqua-deep);min-width:76px;flex-shrink:0}
+  .fact .v{font-size:14px;color:var(--ink-soft)}
+
+  /* generic prose project (fashion week, research, li-ning) */
+  .work-intro{color:var(--ink-soft);max-width:46ch;font-size:16px;margin-bottom:clamp(36px,5vw,60px)}
+  .proj{padding-top:clamp(20px,3vw,40px)}
+  .proj-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(26px,4vw,46px);line-height:1.05;letter-spacing:-0.02em}
+  .proj-sub{color:var(--ink-soft);font-size:clamp(15px,1.6vw,18px);margin-top:8px}
+  .proj-tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .proj-tags span{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);padding:5px 11px;border-radius:40px}
+  .lead{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(19px,2.2vw,27px);line-height:1.32;letter-spacing:-0.01em;color:var(--ink);max-width:24ch}
+  .pquote{border-left:2px solid var(--clay);padding-left:22px;font-style:italic;font-family:'Fraunces',serif;font-size:clamp(17px,1.9vw,22px);color:var(--ink);line-height:1.42}
+  .body-text{color:var(--ink-soft);font-size:15.5px}
+  .body-text p{margin-bottom:14px}
+
+  /* EDITORIAL IMAGE GRIDS — magazine style, varied sizes */
+  figure{margin:0}
+  .fig{overflow:hidden;background:var(--paper-3);border-radius:2px;position:relative}
+  .fig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .fig:hover img{transform:scale(1.035)}
+  .cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.03em;color:var(--ink-faint);padding-top:9px;text-transform:uppercase;line-height:1.5}
+
+  /* Fashion week: asymmetric editorial spread */
+  .fw-spread{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(32px,4vw,56px)}
+  .fw-spread .a{grid-column:1/6;grid-row:1/3}
+  .fw-spread .b{grid-column:6/13}
+  .fw-spread .c{grid-column:6/9}
+  .fw-spread .d{grid-column:9/13}
+  .fw-spread .e{grid-column:1/5}
+  .fw-spread .f{grid-column:5/9}
+  .fw-spread .g{grid-column:9/13}
+  .fw-spread .a img{aspect-ratio:3/4}
+  .fw-spread .b img{aspect-ratio:16/10}
+  .fw-spread .c img,.fw-spread .d img{aspect-ratio:4/3}
+  .fw-spread .e img,.fw-spread .f img,.fw-spread .g img{aspect-ratio:1/1}
+  @media(max-width:780px){
+    .fw-spread{grid-template-columns:1fr 1fr}
+    .fw-spread .a,.fw-spread .b,.fw-spread .c,.fw-spread .d,.fw-spread .e,.fw-spread .f,.fw-spread .g{grid-column:auto;grid-row:auto}
+    .fw-spread .a img{aspect-ratio:3/4}
+  }
+
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+  @media(max-width:780px){.two-col{grid-template-columns:1fr;gap:22px}}
+  .lede-row{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+  @media(max-width:780px){.lede-row{grid-template-columns:1fr;gap:18px}}
+
+  /* STRATEGY — dark putty interlude for contrast */
+  .strategy{background:var(--ink);color:var(--paper)}
+  .strategy .kicker .no{color:var(--aqua)}
+  .strategy .kicker .lbl{color:rgba(243,239,231,0.6)}
+  .strategy .section-title{color:var(--paper)}
+  .strategy .section-intro{color:rgba(243,239,231,0.62)}
+  .scase{padding:clamp(52px,7vw,96px) 0;border-top:1px solid rgba(243,239,231,0.14)}
+  .scase:first-of-type{border-top:none;padding-top:clamp(8px,1vw,16px)}
+  .scase .proj-title{color:var(--paper)}
+  .scase .proj-sub{color:rgba(243,239,231,0.55)}
+  .scase .proj-tags span{color:rgba(243,239,231,0.62);border-color:rgba(243,239,231,0.2)}
+  .scase .lead{color:var(--paper)}
+  .scase .body-text{color:rgba(243,239,231,0.68)}
+  .scase .pquote{color:var(--paper);border-left-color:var(--aqua);font-style:italic}
+  .scase-head{margin-bottom:clamp(28px,4vw,44px)}
+  .scase-num{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(22px,3vw,38px);color:var(--aqua);display:block;margin-bottom:8px}
+  /* fanhui hero spread */
+  .fan-spread{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:clamp(32px,4vw,52px)}
+  @media(max-width:780px){.fan-spread{grid-template-columns:1fr}}
+  .fan-side{display:grid;grid-template-rows:1fr 1fr;gap:14px}
+  .fan-spread .big img{aspect-ratio:4/5}
+  .fan-side .fig img{aspect-ratio:16/11}
+  .scase-stats{display:flex;gap:clamp(28px,5vw,68px);flex-wrap:wrap;margin:26px 0}
+  .scase-stats .s b{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(34px,4.6vw,54px);color:var(--aqua);line-height:1;display:block;letter-spacing:-0.02em}
+  .scase-stats .s span{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.03em;text-transform:uppercase;color:rgba(243,239,231,0.5);margin-top:10px;display:block;max-width:18ch}
+  /* chart row on light cards even in dark section */
+  .chart-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:clamp(28px,4vw,44px) 0}
+  @media(max-width:780px){.chart-row{grid-template-columns:1fr}}
+  .chartfig{background:var(--paper);border-radius:4px;padding:18px;display:flex;flex-direction:column}
+  .chartfig img{width:100%;border-radius:2px}
+  .chartfig figcaption{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.02em;color:var(--ink-faint);padding-top:13px;text-transform:uppercase;line-height:1.5}
+  .pq-standalone{max-width:38ch;margin-top:clamp(22px,3vw,34px)}
+
+  /* RESEARCH charts (light section) */
+  .research{background:var(--paper-2)}
+  .chart-row.light .chartfig{background:var(--paper);border:1px solid var(--line-soft)}
+  .skills-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,44px)}
+  @media(max-width:780px){.skills-row{grid-template-columns:1fr;gap:20px}}
+  .skills-row h4{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(17px,1.9vw,21px);margin-bottom:10px}
+  .skills-row p{color:var(--ink-soft);font-size:15px}
+
+  /* LI-NING split */
+  .lining{background:var(--paper)}
+  .lining-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,72px);align-items:center}
+  @media(max-width:780px){.lining-grid{grid-template-columns:1fr;gap:24px}}
+
+  /* PHOTOGRAPHY — editorial gallery */
+  .photo{background:var(--ink);color:var(--paper)}
+  .photo .kicker .no{color:var(--rose)}
+  .photo .kicker .lbl{color:rgba(243,239,231,0.6)}
+  .photo .section-title{color:var(--paper)}
+  .photo-statement{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(22px,2.9vw,34px);color:var(--paper);max-width:26ch;line-height:1.3;margin:clamp(40px,6vw,72px) 0}
+  .photo-statement em{color:var(--rose);font-style:italic}
+  .series{margin-top:clamp(52px,7vw,92px)}
+  .series-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .series-no{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,2.2vw,26px);color:var(--rose)}
+  .series-title{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(20px,2.6vw,30px);letter-spacing:-0.01em}
+  .series-desc{color:rgba(243,239,231,0.56);max-width:60ch;font-size:14.5px;margin-bottom:26px}
+  /* varied editorial photo grids */
+  .pgrid{display:grid;gap:14px}
+  .p-light{grid-template-columns:repeat(12,1fr)}
+  .p-light .x1{grid-column:1/5}.p-light .x2{grid-column:5/9}.p-light .x3{grid-column:9/13}
+  .p-light .fig img{aspect-ratio:3/4}
+  .p-element{grid-template-columns:repeat(12,1fr);align-items:start}
+  .p-element .y1{grid-column:1/8}.p-element .y2{grid-column:8/13}
+  .p-element .y3{grid-column:1/6}.p-element .y4{grid-column:6/13}
+  .p-element .y1 img{aspect-ratio:16/10}.p-element .y2 img{aspect-ratio:4/5}
+  .p-element .y3 img{aspect-ratio:4/5}.p-element .y4 img{aspect-ratio:16/10}
+  .p-history{grid-template-columns:repeat(12,1fr)}
+  .p-history .z1{grid-column:1/4}.p-history .z2{grid-column:4/7}.p-history .z3{grid-column:7/10}.p-history .z4{grid-column:10/13}
+  .p-history .z5{grid-column:1/7}.p-history .z6{grid-column:7/13}
+  .p-history .z1 img,.p-history .z2 img,.p-history .z3 img,.p-history .z4 img{aspect-ratio:3/4}
+  .p-history .z5 img,.p-history .z6 img{aspect-ratio:16/10}
+  .p-time{grid-template-columns:1fr 1fr}.p-time .fig img{aspect-ratio:4/3}
+  .p-culture{grid-template-columns:1fr 1fr}.p-culture .fig img{aspect-ratio:4/3}
+  @media(max-width:780px){
+    .p-light,.p-element,.p-history{grid-template-columns:1fr 1fr}
+    .p-light .x1,.p-light .x2,.p-light .x3,
+    .p-element .y1,.p-element .y2,.p-element .y3,.p-element .y4,
+    .p-history .z1,.p-history .z2,.p-history .z3,.p-history .z4,.p-history .z5,.p-history .z6{grid-column:auto}
+  }
+
+  /* CONTACT */
+  .contact{background:var(--clay);color:var(--paper)}
+  .contact .kicker .no{color:var(--paper)}
+  .contact .kicker .lbl{color:rgba(243,239,231,0.7)}
+  .contact h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(34px,6vw,76px);line-height:1.04;letter-spacing:-0.02em;max-width:15ch;margin-bottom:38px}
+  .contact h2 em{font-style:italic}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px}
+  .contact-links a{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--paper);text-decoration:none;border:1px solid rgba(243,239,231,0.4);padding:14px 26px;border-radius:40px;transition:all .3s}
+  .contact-links a:hover{background:var(--paper);color:var(--clay);border-color:var(--paper)}
+  footer{background:var(--clay);color:rgba(243,239,231,0.55);padding:0 clamp(20px,6vw,90px) 42px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.05em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-eyebrow,.hero h1 .l,.hero-sub,.hero-meta{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Yuqian Chen</div>
+  <div class="links">
+    <a href="#about" class="hide">About</a>
+    <a href="#work">Work</a>
+    <a href="#strategy" class="hide">Strategy</a>
+    <a href="#photo">Photography</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">Marketing · Brand · Media · Creative Industries</div>
+  <h1>
+    <span class="l" style="animation-delay:.35s">I want to be</span>
+    <span class="l" style="animation-delay:.5s">a <em>participant</em>,</span>
+    <span class="l" style="animation-delay:.65s">not an audience.</span>
+  </h1>
+  <p class="hero-sub">A marketing graduate drawn to the creative industries — where an idea becomes something worth making, and worth sharing. From consumer research to live events to brand strategy, this is where analysis meets imagination.</p>
+  <div class="hero-meta">
+    <span>Yuqian Chen — MA Marketing, Southampton</span>
+    <span>London, UK · 2026</span>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <div class="kicker reveal"><span class="no">01</span><span class="lbl">About</span></div>
+      <p class="about-lead reveal">I focus on how brands communicate meaning through <em>visual storytelling, consumer insight and content strategy</em> — across fashion, media and culture.</p>
+    </div>
+    <div class="about-body reveal">
+      <p>I'm a marketing graduate fascinated by the creative industries — media, PR, advertising, brand, fashion and communications. What connects them is a single idea I love: using imagination to make something interesting, then bringing it to the people who'll care about it.</p>
+      <p>In an age where everyone touches what's online, I don't want to just watch it happen. I want to be in it — creating things with my own ideas, and feeling that quiet satisfaction when something I helped shape reaches a wider audience.</p>
+      <div class="facts">
+        <div class="fact"><span class="k">Master's</span><span class="v">Fashion Marketing & Branding — University of Southampton (2024–2025)</span></div>
+        <div class="fact"><span class="k">Bachelor</span><span class="v">Marketing Management — Hong Kong Baptist University (2020–2024). Switched from Accounting to Marketing in my final year and completed every required credit within a single year — graduating on time and earning a scholarship.</span></div>
+        <div class="fact"><span class="k">Summer</span><span class="v">Entrepreneurship & Management — University of Oxford (2023)</span></div>
+        <div class="fact"><span class="k">Languages</span><span class="v">Chinese (native) · English (proficient) · Korean · Japanese · French</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="kicker reveal"><span class="no">02</span><span class="lbl">Selected Work</span></div>
+  <h2 class="section-title reveal">Behind the moments people notice.</h2>
+  <div class="proj">
+    <div class="lede-row reveal" style="margin-top:clamp(40px,5vw,64px)">
+      <div>
+        <div class="proj-title">Fashion Week</div>
+        <p class="proj-sub">Brand Experience & PR Coordination</p>
+        <div class="proj-tags"><span>Event Coordination</span><span>PR</span><span>Influencer & Media</span><span>Content Support</span></div>
+      </div>
+      <p class="lead">A fashion show is not only a presentation of products — it is a carefully designed communication moment.</p>
+    </div>
+    <div class="two-col reveal">
+      <p class="pquote">Every element, from casting and styling to music and venue, shapes brand perception and storytelling.</p>
+      <div class="body-text">
+        <p>At London Fashion Week (Edeline Lee) and Graduate Fashion Week, I saw how brands translate identity into immersive experiences. Behind the 60 seconds on the runway sits a machine of logistics: creator access, media coordination, backstage content capture and real-time communication.</p>
+        <p>I coordinated creator and media logistics, managed lineup boards and backstage flow, and supported post-event reporting — because in the creative industries, execution is part of the creativity, not its opposite.</p>
+      </div>
+    </div>
+    <div class="fw-spread reveal">
+      <figure class="fig a"><img src="img/fw-lineup-board.jpg" alt="Coordinating the show lineup board backstage" loading="lazy"><figcaption class="cap">Managing the show lineup board — backstage</figcaption></figure>
+      <figure class="fig b"><img src="img/fw-gfw-runway.jpg" alt="Graduate Fashion Week runway show" loading="lazy"><figcaption class="cap">Graduate Fashion Week — runway</figcaption></figure>
+      <figure class="fig c"><img src="img/fw-lineup-models.jpg" alt="Models lined up before a show" loading="lazy"></figure>
+      <figure class="fig d"><img src="img/fw-backstage-rail.jpg" alt="Backstage garment rail" loading="lazy"></figure>
+      <figure class="fig e"><img src="img/fw-team-desk.jpg" alt="Event team at front desk" loading="lazy"></figure>
+      <figure class="fig f"><img src="img/fw-group-photo.jpg" alt="Production team group photo" loading="lazy"></figure>
+      <figure class="fig g"><img src="img/fw-exhibition-space.jpg" alt="GFW exhibition space" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="strategy" id="strategy">
+  <div class="kicker reveal"><span class="no">03</span><span class="lbl">Strategy & Brand Thinking</span></div>
+  <h2 class="section-title reveal">Where ideas meet the market.</h2>
+  <p class="section-intro reveal">Three projects from my MA — each turning research and cultural insight into a concrete brand or campaign proposal.</p>
+
+  <!-- Fanhuijia -->
+  <div class="scase reveal">
+    <div class="scase-head">
+      <span class="scase-num">i.</span>
+      <div class="proj-title">The Fǎnhuí Jiā Initiative</div>
+      <p class="proj-sub">A public visual movement for the repatriation of looted cultural artefacts</p>
+      <div class="proj-tags"><span>Campaign Concept</span><span>Public Art</span><span>Digital + AR</span><span>Cultural Strategy</span></div>
+    </div>
+    <div class="fan-spread">
+      <figure class="fig big"><img src="img/fan-porcelain-map.jpg" alt="Looted porcelain reassembled into the map of China" loading="lazy"><figcaption class="cap">Key visual — looted porcelain reassembled into the map of China</figcaption></figure>
+      <div class="fan-side">
+        <figure class="fig"><img src="img/fan-metro-poster.jpg" alt="Campaign poster in a metro station" loading="lazy"><figcaption class="cap">Metro station installation</figcaption></figure>
+        <figure class="fig"><img src="img/fan-museum-case.jpg" alt="Empty museum case: this object was stolen" loading="lazy"><figcaption class="cap">"This object was stolen" — museum intervention</figcaption></figure>
+      </div>
+    </div>
+    <div class="two-col">
+      <p class="lead">Can a public art campaign change how people feel about cultural justice — and move a global conversation?</p>
+      <div class="body-text">
+        <p>"Fǎnhuí Jiā" (Return Home) combines ground-based public art with digital media — across metro stations, squares, malls and museums — amplified through social, digital screens and AR. The strategy draws on postcolonial theory and memory studies, with proposed partnerships across the Museums Association, UNESCO and ICOM.</p>
+        <p class="pquote">A TikTok series about a jade teapot "escaping" the British Museum drew 310M+ views — proof that cultural memory, told the right way, becomes a movement.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gucci -->
+  <div class="scase reveal">
+    <div class="scase-head">
+      <span class="scase-num">ii.</span>
+      <div class="proj-title">Gucci — Italy vs Japan</div>
+      <p class="proj-sub">Cross-cultural brand strategy for a luxury house in two markets</p>
+      <div class="proj-tags"><span>Brand Strategy</span><span>Cross-Cultural Analysis</span><span>Consumer Profiling</span><span>Positioning</span></div>
+    </div>
+    <div class="lede-row">
+      <p class="lead">How did Gucci grow 33% in Japan while sales slowed in its home market?</p>
+      <div class="scase-stats">
+        <div class="s"><b>+33%</b><span>YoY sales growth in Japan (2023)</span></div>
+        <div class="s"><b>$26bn</b><span>Most valuable Italian brand, 6 yrs running</span></div>
+      </div>
+    </div>
+    <p class="body-text" style="max-width:62ch">Using Hofstede's cultural dimensions, the OCEAN personality model and brand positioning mapping, I built a detailed picture of the Japanese luxury consumer and how Gucci adapts its identity to win them.</p>
+    <div class="chart-row">
+      <figure class="chartfig"><img src="img/gucci-positioning.png" alt="Brand positioning map: Gucci vs competitors" loading="lazy"><figcaption>Brand positioning map — Gucci vs Dior, Prada, Valentino</figcaption></figure>
+      <figure class="chartfig"><img src="img/gucci-age-chart.png" alt="Luxury brands in Japan by age group" loading="lazy"><figcaption>Luxury preference by age group, Japan 2024</figcaption></figure>
+      <figure class="chartfig"><img src="img/gucci-circular.png" alt="Gucci circular vision framework" loading="lazy"><figcaption>Gucci's Circular Vision framework</figcaption></figure>
+    </div>
+    <p class="pquote pq-standalone">A brand's strongest asset isn't consistency everywhere — it's the intelligence to read each culture and adapt without losing itself.</p>
+  </div>
+
+  <!-- Prada -->
+  <div class="scase reveal">
+    <div class="scase-head">
+      <span class="scase-num">iii.</span>
+      <div class="proj-title">Prada Re-Nylon — "Infinite Future"</div>
+      <p class="proj-sub">An integrated marketing campaign for Prada's regenerated-nylon line</p>
+      <div class="proj-tags"><span>Integrated Marketing</span><span>Campaign Design</span><span>Sustainability</span><span>Concept Development</span></div>
+    </div>
+    <div class="two-col" style="margin-bottom:clamp(28px,4vw,40px)">
+      <p class="lead">One bold idea: the future is infinite — and so is the material.</p>
+      <div class="body-text">
+        <p>I developed "Prada Re-Nylon: Infinite Future" — an integrated marketing communications campaign with a strong central concept, detailed channel timeline and built-in evaluation, aligned with Prada's sustainable direction. The analysis mapped Prada's current vs proposed positioning and where it sits against competitors.</p>
+      </div>
+    </div>
+    <div class="chart-row">
+      <figure class="chartfig"><img src="img/prada-spider.png" alt="Spider chart: current vs proposed positioning" loading="lazy"><figcaption>Current vs proposed positioning — gap analysis</figcaption></figure>
+      <figure class="chartfig"><img src="img/prada-positioning.png" alt="Brand positioning map: Prada vs competitors" loading="lazy"><figcaption>Positioning map — heritage vs contemporary</figcaption></figure>
+      <figure class="chartfig"><img src="img/prada-genz-chart.png" alt="Gen Z purchase channels after viewing" loading="lazy"><figcaption>Gen Z purchase channels after viewing content</figcaption></figure>
+    </div>
+    <p class="pquote pq-standalone">Sustainability sells best not as a promise, but as a future people want to belong to.</p>
+  </div>
+</section>
+
+<section class="research" id="research">
+  <div class="kicker reveal"><span class="no">04</span><span class="lbl">Consumer Research</span></div>
+  <div class="proj">
+    <div class="lede-row reveal">
+      <div>
+        <div class="proj-title">When Green Goes Too Far</div>
+        <p class="proj-sub">Quantitative consumer research — MA Dissertation</p>
+        <div class="proj-tags"><span>Survey Design</span><span>SPSS</span><span>Factor Analysis</span><span>Regression & Mediation</span></div>
+      </div>
+      <p class="lead">When brands push sustainability too hard, consumers don't lean in — they switch off.</p>
+    </div>
+    <div class="two-col reveal">
+      <div class="body-text">
+        <p>For my MA dissertation, I designed and ran a primary survey of 106 respondents, then analysed the data in SPSS to test how information overload and perceived greenwashing drive "green fatigue" — and how that fatigue erodes purchase intention.</p>
+        <p>The counter-intuitive finding: brand trust alone cannot protect against fatigue. The fix isn't louder messaging — it's clearer, more authentic communication.</p>
+      </div>
+      <div class="scase-stats" style="margin-top:0">
+        <div class="s" style="color:var(--ink)"><b style="color:var(--aqua-deep)">106</b><span style="color:var(--ink-soft)">Survey respondents (Gen Z primary)</span></div>
+        <div class="s" style="color:var(--ink)"><b style="color:var(--aqua-deep)">5</b><span style="color:var(--ink-soft)">Constructs tested via factor analysis</span></div>
+      </div>
+    </div>
+    <div class="chart-row light reveal">
+      <figure class="chartfig"><img src="img/research-model.png" alt="Conceptual hypothesis model"><figcaption>Conceptual Model — 6 hypotheses tested</figcaption></figure>
+      <figure class="chartfig"><img src="img/research-scree.png" alt="Scree plot"><figcaption>Scree Plot — Exploratory Factor Analysis (SPSS)</figcaption></figure>
+      <figure class="chartfig"><img src="img/research-cfa.png" alt="CFA path diagram"><figcaption>CFA Path Diagram — Confirmatory Factor Analysis</figcaption></figure>
+    </div>
+    <div class="skills-row reveal">
+      <div>
+        <h4>Skills demonstrated</h4>
+        <p>Questionnaire design (Qualtrics) · 5-point Likert measurement · Reliability testing (Cronbach's α) · Exploratory & Confirmatory Factor Analysis · Regression · Bootstrap mediation & moderation (PROCESS macro).</p>
+      </div>
+      <div>
+        <h4>Why it matters for brands</h4>
+        <p>These findings show how brands should plan content calendars, brief creators and allocate messaging budgets — reducing message overload to drive genuine engagement, not just impressions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lining" id="design">
+  <div class="kicker reveal"><span class="no">05</span><span class="lbl">Visual Design</span></div>
+  <div class="lining-grid">
+    <div class="reveal">
+      <div class="proj-title">Li-Ning Smart Footwear</div>
+      <p class="proj-sub">Poster design driven by consumer insight</p>
+      <div class="proj-tags"><span>Consumer Insight</span><span>Visual Communication</span><span>Brand Strategy</span></div>
+      <p class="lead" style="margin-top:28px">Modern consumers seek more than performance — they want emotional value, identity and a sense of control.</p>
+      <div class="body-text" style="margin-top:20px">
+        <p>My visual decisions were insight-led: a raw, hand-drawn aesthetic to signal authenticity over mass production; a feature hierarchy built around emotional value rather than technical specs; and clear price anchoring to position the product as premium yet accessible.</p>
+      </div>
+      <p class="pquote" style="margin-top:24px">A 4-month university group project. Solo poster design, translating consumer insight into visual communication.</p>
+    </div>
+    <figure class="fig reveal"><img src="img/lining-poster.jpg" alt="Li-Ning Smart Footwear poster by Yuqian Chen" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="photo" id="photo">
+  <div class="kicker reveal"><span class="no">06</span><span class="lbl">Visual Storytelling</span></div>
+  <h2 class="section-title reveal">Photography</h2>
+  <p class="section-intro reveal" style="color:rgba(243,239,231,0.64)">My photography isn't a hobby on the side — it's how I think about marketing. Every frame asks the same question a content strategist asks: what makes someone stop, look, and feel something?</p>
+  <p class="photo-statement reveal">The answer is rarely the subject. It's <em>framing, light, and the right element at the right moment.</em></p>
+
+  <div class="series reveal">
+    <div class="series-head"><span class="series-no">01</span><span class="series-title">Light, Movement & Reflection</span></div>
+    <p class="series-desc">Attention begins with light. What makes the eye stop — direction, contrast, the glint of movement on water.</p>
+    <div class="pgrid p-light">
+      <figure class="fig x1"><img src="img/rome-fountain.jpg" alt="Fountain at St Peter's Square, Rome" loading="lazy"></figure>
+      <figure class="fig x2"><img src="img/copenhagen-harbour.jpg" alt="Nyhavn harbour, Copenhagen" loading="lazy"></figure>
+      <figure class="fig x3"><img src="img/venice-sunset.jpg" alt="Grand Canal at sunset, Venice" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="series reveal">
+    <div class="series-head"><span class="series-no">02</span><span class="series-title">One Element Changes the Story</span></div>
+    <p class="series-desc">The same space, transformed by a single addition. Communication is often not about adding more — but about introducing the right element at the right moment.</p>
+    <div class="pgrid p-element">
+      <figure class="fig y1"><img src="img/cambridge-bridge-empty.jpg" alt="Mathematical Bridge, Cambridge, empty" loading="lazy"></figure>
+      <figure class="fig y2"><img src="img/venice-canal-red-boat.jpg" alt="Venice canal with red boat" loading="lazy"></figure>
+    </div>
+    <div class="pgrid p-element" style="margin-top:14px">
+      <figure class="fig y3"><img src="img/football-water.jpg" alt="Football on still water" loading="lazy"></figure>
+      <figure class="fig y4"><img src="img/cambridge-bridge-boats.jpg" alt="Mathematical Bridge with punts" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="series reveal">
+    <div class="series-head"><span class="series-no">03</span><span class="series-title">Living Within History</span></div>
+    <p class="series-desc">Spaces hold history, but people give them life. Historic environments, continuously redefined through everyday presence.</p>
+    <div class="pgrid p-history">
+      <figure class="fig z1"><img src="img/paris-pantheon-statue.jpg" alt="Panthéon with statue, Paris" loading="lazy"></figure>
+      <figure class="fig z2"><img src="img/oxford-radcliffe.jpg" alt="Radcliffe Camera, Oxford" loading="lazy"></figure>
+      <figure class="fig z3"><img src="img/oxford-street-jericho.jpg" alt="Jericho street, Oxford" loading="lazy"></figure>
+      <figure class="fig z4"><img src="img/oxford-alley-lamp.jpg" alt="Alley with lamp, Oxford" loading="lazy"></figure>
+    </div>
+    <div class="pgrid p-history" style="margin-top:14px">
+      <figure class="fig z5"><img src="img/paris-pantheon-alley.jpg" alt="Panthéon framed by alley, Paris" loading="lazy"></figure>
+      <figure class="fig z6"><img src="img/paris-pantheon-flags.jpg" alt="Panthéon with French flags" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="series reveal">
+    <div class="series-head"><span class="series-no">04</span><span class="series-title">Time, Stillness & Repetition</span></div>
+    <p class="series-desc">The same subject, anchored as the world shifts around them. Human presence holds familiarity while the environment changes.</p>
+    <div class="pgrid p-time">
+      <figure class="fig"><img src="img/oxford-bench-tree.jpg" alt="Man on a bench in summer, Oxford" loading="lazy"></figure>
+      <figure class="fig"><img src="img/oxford-bench-winter.jpg" alt="Man on a bench in winter, Oxford" loading="lazy"></figure>
+    </div>
+  </div>
+
+  <div class="series reveal">
+    <div class="series-head"><span class="series-no">05</span><span class="series-title">Where Culture Lives</span></div>
+    <p class="series-desc">Art, exhibition and the everyday motion of cultural spaces — the worlds I want to work within.</p>
+    <div class="pgrid p-culture">
+      <figure class="fig"><img src="img/orsay-exhibition.jpg" alt="Musée d'Orsay exhibition hall, Paris" loading="lazy"></figure>
+      <figure class="fig"><img src="img/venice-vaporetto.jpg" alt="Vaporetto on the Grand Canal, Venice" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="kicker reveal"><span class="no">07</span><span class="lbl">Get in touch</span></div>
+  <h2 class="reveal">Let's make something <em>worth stopping for.</em></h2>
+  <div class="contact-links reveal">
+    <a href="mailto:queenachen49@gmail.com">✉ queenachen49@gmail.com</a>
+    <a href="https://www.linkedin.com/in/yuqian-chen-84a99533a" target="_blank" rel="noopener">in · LinkedIn</a>
+  </div>
+</section>
+<footer>
+  <span>© 2026 Yuqian Chen</span>
+  <span>Marketing · Brand · Media · Creative Industries</span>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.08,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
